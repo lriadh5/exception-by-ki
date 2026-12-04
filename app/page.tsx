@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getFeaturedProducts, listCollections } from "@/lib/shopify/client";
 import { getGuidesForCollection } from "@/lib/content/client";
 import { ProductCard } from "@/components/commerce/ProductCard";
@@ -32,6 +33,41 @@ export default async function HomePage() {
           >
             Shop Cookware
           </Link>
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <FadeIn>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm shadow-xl">
+              <Image
+                src="/home/gold-casserole-lifestyle.png"
+                alt="Hammered gold casserole with lid, styled on a marble counter with fresh hydrangeas and olive branches"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
+          <FadeIn delayMs={120}>
+            <p className="text-brand-dark text-xs tracking-[0.3em] uppercase mb-4">
+              The Signature Piece
+            </p>
+            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6">
+              Hammered Gold Casserole
+            </h2>
+            <p className="text-ink-soft mb-8 max-w-md">
+              Hand-hammered texture, a warm gold finish, and sculpted handles
+              beneath a domed lid — the piece that turns a weeknight dinner
+              into a table worth lingering at.
+            </p>
+            <Link
+              href="/products/hammered-gold-casserole"
+              className="inline-block bg-brand-dark text-paper px-8 py-3 text-sm tracking-wide transition-all duration-300 hover:bg-brand hover:shadow-lg hover:-translate-y-0.5"
+            >
+              Shop the Gold Casserole
+            </Link>
+          </FadeIn>
         </div>
       </section>
 
