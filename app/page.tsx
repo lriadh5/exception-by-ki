@@ -1,8 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getFeaturedProducts, listCollections } from "@/lib/shopify/client";
 import { getGuidesForCollection } from "@/lib/content/client";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { TrustBadges } from "@/components/marketing/TrustBadges";
 
 export default async function HomePage() {
   const [collections, featured, holidayGuides] = await Promise.all([
@@ -13,27 +15,44 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="hero-brand-gradient text-paper">
-        <div className="mx-auto max-w-7xl px-6 py-28 md:py-36 text-center">
-          <p className="text-brand-light text-xs tracking-[0.3em] uppercase mb-4">
-            Est. for the everyday table
-          </p>
-          <h1 className="font-serif text-4xl md:text-6xl leading-tight max-w-3xl mx-auto">
-            Cookware and home pieces built to be kept
-          </h1>
-          <p className="mt-6 text-paper/70 max-w-xl mx-auto">
-            Considered materials, honest craftsmanship, and a catalog that
-            grows with your table — from everyday cookware to holiday and
-            hostess gifting.
-          </p>
-          <Link
-            href="/collections/cookware"
-            className="inline-block mt-10 bg-paper text-ink px-8 py-3 text-sm tracking-wide transition-all duration-300 hover:bg-brand-light hover:shadow-lg hover:-translate-y-0.5"
-          >
-            Shop Cookware
-          </Link>
+      <FadeIn>
+        <div className="relative w-full flex flex-col md:flex-row md:h-[70vh]">
+          <div className="relative z-10 bg-brand-dark text-paper px-8 py-16 md:py-0 md:w-[42%] flex flex-col justify-center gap-5">
+            <div>
+              <p className="font-serif italic text-2xl text-paper leading-none">Exception</p>
+              <p className="text-xs tracking-[0.2em] uppercase text-paper/70 mt-1">
+                by K&amp;I
+              </p>
+              <p className="text-[10px] tracking-[0.3em] uppercase text-paper/50 mt-1">USA</p>
+            </div>
+            <div className="w-10 border-t border-brand-light/60" />
+            <h2 className="font-serif text-3xl md:text-4xl leading-tight max-w-xs">
+              The Art of Beautiful Living
+            </h2>
+            <p className="text-paper/70 max-w-xs">
+              Elegant cookware. Timeless serving pieces. Beautiful living.
+            </p>
+            <Link
+              href="/products/hammered-gold-casserole"
+              className="inline-flex items-center gap-2 self-start bg-paper text-ink px-7 py-3 text-sm font-medium tracking-[0.1em] uppercase transition-all duration-300 hover:bg-brand-light hover:shadow-lg"
+            >
+              Shop Now <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <div className="relative w-full h-[55vh] md:h-auto md:w-[58%]">
+            <Image
+              src="/home/gold-casserole-lifestyle.png"
+              alt="Hammered gold casserole with lid, styled on a marble counter with fresh hydrangeas and olive branches"
+              fill
+              sizes="(min-width: 768px) 58vw, 100vw"
+              className="object-cover object-[center_62%]"
+              priority
+            />
+          </div>
         </div>
-      </section>
+      </FadeIn>
+
+      <TrustBadges />
 
       <section className="mx-auto max-w-7xl px-6 py-20">
         <FadeIn>
