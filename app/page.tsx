@@ -1,14 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getFeaturedProducts, listCollections } from "@/lib/shopify/client";
+import { getFeaturedProducts } from "@/lib/shopify/client";
 import { getGuidesForCollection } from "@/lib/content/client";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { TrustBadges } from "@/components/marketing/TrustBadges";
+import { primaryNav } from "@/lib/nav";
+
+const shopByCategory = primaryNav.filter((item) => item.children);
 
 export default async function HomePage() {
-  const [collections, featured, holidayGuides] = await Promise.all([
-    listCollections(),
+  const [featured, holidayGuides] = await Promise.all([
     getFeaturedProducts(4),
     getGuidesForCollection("holiday-hostess-gifts"),
   ]);
@@ -60,15 +62,15 @@ export default async function HomePage() {
             Shop by Category
           </h2>
         </FadeIn>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {collections.map((collection, i) => (
-            <FadeIn key={collection.handle} delayMs={i * 60}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          {shopByCategory.map((category, i) => (
+            <FadeIn key={category.href} delayMs={i * 60}>
               <Link
-                href={`/collections/${collection.handle}`}
-                className="group border border-line rounded-sm p-6 flex flex-col items-center text-center gap-2 transition-all duration-300 hover:border-brand hover:shadow-sm hover:-translate-y-0.5"
+                href={category.href}
+                className="group border border-line rounded-sm p-8 flex flex-col items-center text-center gap-2 transition-all duration-300 hover:border-brand hover:shadow-sm hover:-translate-y-0.5"
               >
                 <span className="text-sm text-ink group-hover:text-brand-dark transition-colors">
-                  {collection.title}
+                  {category.title}
                 </span>
               </Link>
             </FadeIn>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Header } from "./Header";
 import { CartProvider } from "@/lib/cart/cart-context";
@@ -22,6 +22,20 @@ describe("Header navigation", () => {
       expect(links.length).toBeGreaterThan(0);
       links.forEach((link) => expect(link).toHaveAttribute("href", item.href));
     });
+  });
+
+  it("mobile accordion reveals a nav group's children only after expanding", async () => {
+    renderHeader();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: /open menu/i }));
+    const mobileNav = document.getElementById("mobile-nav") as HTMLElement;
+
+    expect(within(mobileNav).queryByRole("link", { name: "Olive Wood" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /expand cookware & serveware/i }));
+
+    const oliveWoodLink = within(mobileNav).getByRole("link", { name: "Olive Wood" });
+    expect(oliveWoodLink).toHaveAttribute("href", "/collections/olive-wood");
   });
 
   it("mobile menu button starts collapsed and toggles aria-expanded/aria-controls correctly", async () => {
