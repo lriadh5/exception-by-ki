@@ -7,7 +7,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { TrustBadges } from "@/components/marketing/TrustBadges";
 import { primaryNav } from "@/lib/nav";
 
-const shopByCategory = primaryNav.filter((item) => item.children);
+const shopByCategory = primaryNav.filter((item) => item.href !== "/shop-all");
 
 export default async function HomePage() {
   const [featured, holidayGuides] = await Promise.all([
