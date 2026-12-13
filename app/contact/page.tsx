@@ -16,10 +16,6 @@ export default function ContactPage() {
       <h2>Exception by K&amp;I LLC</h2>
       <p>
         <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a>
-        <br />
-        <a href="tel:+17038396354">(703) 839-6354</a>
-        <br />
-        8684 Belgrove Gardens Lane, Gainesville, VA 20155
       </p>
       <p>We reply within 1 business day, Monday to Friday.</p>
     </LegalPage>
