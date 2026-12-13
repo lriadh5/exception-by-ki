@@ -34,8 +34,7 @@ export default function ShippingPolicyPage() {
       <p>Tracking is emailed when your order ships.</p>
       <h2>Questions</h2>
       <p>
-        Call <a href="tel:+17038396354">(703) 839-6354</a> or email{" "}
-        <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a>.
+        Email <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a>.
       </p>
     </LegalPage>
   );

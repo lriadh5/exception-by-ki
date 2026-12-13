@@ -20,9 +20,8 @@ export default function WarrantyPage() {
       <p>Damage from misuse, improper care (see Care Guides), or use outside the product&apos;s intended purpose.</p>
       <h2>Making a claim</h2>
       <p>
-        Email <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a> or call{" "}
-        <a href="tel:+17038396354">(703) 839-6354</a> with your order number and a description (or
-        photo) of the issue, and we&apos;ll help from there.
+        Email <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a> with your
+        order number and a description (or photo) of the issue, and we&apos;ll help from there.
       </p>
     </LegalPage>
   );
