@@ -8,7 +8,7 @@ describe("organizationSchema / websiteSchema", () => {
     expect(organizationSchema()).toMatchObject({
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "Exception by K&I",
+      name: "Awla Home Decor",
     });
     expect(websiteSchema()).toMatchObject({
       "@context": "https://schema.org",

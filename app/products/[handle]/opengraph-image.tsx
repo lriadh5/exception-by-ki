@@ -27,10 +27,10 @@ export default async function Image({ params }: { params: Promise<{ handle: stri
         }}
       >
         <div style={{ fontSize: 22, letterSpacing: 6, color: "#b6c7b8", display: "flex" }}>
-          EXCEPTION BY K&amp;I
+          AWLA HOME DECOR
         </div>
         <div style={{ fontSize: 56, marginTop: 16, maxWidth: 900, display: "flex" }}>
-          {product?.title ?? "Exception by K&I"}
+          {product?.title ?? "Awla Home Decor"}
         </div>
       </div>
     ),

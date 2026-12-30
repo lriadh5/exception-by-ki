@@ -3,15 +3,18 @@ import type { Collection, Product } from "@/lib/shopify/types";
 import type { ReviewSummary } from "@/lib/reviews/types";
 import type { ContentRecord } from "@/lib/content/types";
 
-const BRAND_NAME = "Exception by K&I";
+const BRAND_NAME = "Awla Home Decor";
+const LEGAL_NAME = "Northgate Trading LLC";
 
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: BRAND_NAME,
+    legalName: LEGAL_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo-badge.png`,
+    email: "awlahomedecor@gmail.com",
+    telephone: "+1-202-817-7226",
   };
 }
 
@@ -112,6 +115,6 @@ export function articleSchema(content: ContentRecord) {
     url: `${SITE_URL}/guides/${content.slug}`,
     datePublished: content.publishedAt,
     author: { "@type": "Organization", name: BRAND_NAME },
-    publisher: { "@type": "Organization", name: BRAND_NAME, logo: `${SITE_URL}/logo-badge.png` },
+    publisher: { "@type": "Organization", name: BRAND_NAME },
   };
 }

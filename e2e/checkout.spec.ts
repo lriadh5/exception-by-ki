@@ -11,7 +11,7 @@ test("checkout in preview mode never renders a form field and explains why", asy
   // add-to-cart state update — wait for that write before navigating away,
   // or the checkout page can rehydrate before it lands.
   await page.waitForFunction(
-    () => (window.localStorage.getItem("exception-by-ki-cart") ?? "").includes("hand-hammered-silver-casserole")
+    () => (window.localStorage.getItem("awla-home-decor-cart") ?? "").includes("hand-hammered-silver-casserole")
   );
 
   await page.goto("/checkout");

@@ -11,7 +11,7 @@ type CookieConsentContextValue = {
 };
 
 const CookieConsentContext = createContext<CookieConsentContextValue | null>(null);
-const STORAGE_KEY = "exception-by-ki-consent";
+const STORAGE_KEY = "awla-home-decor-consent";
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<ConsentStatus>("unknown");

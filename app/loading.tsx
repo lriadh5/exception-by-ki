@@ -1,17 +1,12 @@
-import Image from "next/image";
+import { Logo } from "@/components/layout/Logo";
 
 export default function Loading() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-24 flex items-center justify-center">
-      <Image
-        src="/logo-badge.png"
-        alt=""
-        width={64}
-        height={64}
-        role="status"
-        aria-label="Loading"
-        className="h-16 w-16 animate-pulse"
-      />
+      <Logo className="text-2xl animate-pulse" />
+      <span role="status" aria-label="Loading" className="sr-only">
+        Loading
+      </span>
     </div>
   );
 }

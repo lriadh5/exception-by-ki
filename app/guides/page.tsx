@@ -8,7 +8,7 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 export const metadata: Metadata = {
   title: "Guides & Inspiration",
   description:
-    "Styling ideas, care guides, and gathering inspiration from Exception by K&I — built around the pieces in our catalog, not around a sales pitch.",
+    "Styling ideas, care guides, and gathering inspiration from Awla Home Decor — built around the pieces in our catalog, not around a sales pitch.",
   alternates: { canonical: "/guides" },
 };
 

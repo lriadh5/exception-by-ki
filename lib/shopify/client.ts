@@ -34,7 +34,7 @@ function warnOnceAboutSampleData() {
   if (hasWarnedAboutSampleData || process.env.NODE_ENV === "production") return;
   hasWarnedAboutSampleData = true;
   console.warn(
-    "[exception-by-ki] Using sample catalog data (lib/shopify/mock-data.ts) — " +
+    "[awla-home-decor] Using sample catalog data (lib/shopify/mock-data.ts) — " +
       "no Shopify store connected. Set SHOPIFY_STORE_DOMAIN and " +
       "SHOPIFY_STOREFRONT_ACCESS_TOKEN to go live. See .env.example."
   );

@@ -4,7 +4,7 @@ test("homepage loads, shows the preview banner, and links into the catalog", asy
   await page.goto("/");
 
   await expect(page.getByText(/preview build/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: "EXCEPTION" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Awla Home Decor" })).toBeVisible();
 
   await page.getByRole("navigation", { name: "Primary" }).first().getByRole("link").first().click();
   await expect(page).toHaveURL(/\/collections\//);

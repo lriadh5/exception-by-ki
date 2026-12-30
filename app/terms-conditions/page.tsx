@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms of use for the Exception by K&I website.",
+  description: "Terms of use for the Awla Home Decor website.",
   alternates: { canonical: "/terms-conditions" },
 };
 
@@ -21,12 +21,12 @@ export default function TermsConditionsPage() {
       </p>
       <h2>Intellectual property</h2>
       <p>
-        Site content, branding, and design are the property of Exception by K&amp;I unless
+        Site content, branding, and design are the property of Awla Home Decor unless
         otherwise noted.
       </p>
       <h2>Limitation of liability</h2>
       <p>
-        Exception by K&amp;I LLC is not liable for indirect, incidental, or consequential damages
+        Northgate Trading LLC is not liable for indirect, incidental, or consequential damages
         arising from use of this site, to the fullest extent permitted by law.
       </p>
     </LegalPage>

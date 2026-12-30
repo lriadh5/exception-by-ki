@@ -18,9 +18,9 @@ export default function Image() {
           color: "#f8f3e7",
         }}
       >
-        <div style={{ fontSize: 88, letterSpacing: 12, display: "flex" }}>EXCEPTION</div>
+        <div style={{ fontSize: 88, letterSpacing: 8, display: "flex" }}>AWLA</div>
         <div style={{ fontSize: 28, letterSpacing: 10, color: "#b6c7b8", marginTop: 16, display: "flex" }}>
-          BY K&amp;I
+          HOME DECOR
         </div>
       </div>
     ),

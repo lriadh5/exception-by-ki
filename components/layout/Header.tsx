@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
 import { primaryNav } from "@/lib/nav";
 import { useCart } from "@/lib/cart/cart-context";
+import { Logo } from "@/components/layout/Logo";
 
 export function Header() {
   const { openCart, isOpen, totalQuantity } = useCart();
@@ -26,17 +26,10 @@ export function Header() {
 
           <Link
             href="/"
-            aria-label="Exception by K&amp;I — home"
+            aria-label="Awla Home Decor — home"
             className="shrink-0 flex flex-col items-center"
           >
-            <Image
-              src="/logo.png"
-              alt="Exception by K&amp;I"
-              width={88}
-              height={52}
-              priority
-              className="h-11 w-auto md:h-13"
-            />
+            <Logo className="text-xl md:text-2xl" />
             <span className="text-[10px] md:text-xs tracking-[0.15em] uppercase text-brand-dark font-medium">
               USA
             </span>

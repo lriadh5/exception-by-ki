@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Shipping Policy",
-  description: "Shipping rates, timelines, and regions for Exception by K&I.",
+  description: "Shipping rates, timelines, and regions for Awla Home Decor.",
   alternates: { canonical: "/shipping-policy" },
 };
 
@@ -34,7 +34,7 @@ export default function ShippingPolicyPage() {
       <p>Tracking is emailed when your order ships.</p>
       <h2>Questions</h2>
       <p>
-        Email <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a>.
+        Email <a href="mailto:awlahomedecor@gmail.com">awlahomedecor@gmail.com</a>.
       </p>
     </LegalPage>
   );

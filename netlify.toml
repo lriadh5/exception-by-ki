@@ -9,3 +9,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Awla Home Decor rebrand preview — scoped to this branch's deploys only.
+# Production and every other branch keep using the site-wide
+# NEXT_PUBLIC_SITE_URL set in Netlify's environment variables.
+[context."claude/awla-home-decor-rebrand".environment]
+  NEXT_PUBLIC_SITE_URL = "https://awlahomedecor.com"

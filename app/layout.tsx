@@ -35,15 +35,15 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Exception by K&I — Considered Cookware & Home",
-    template: "%s | Exception by K&I",
+    default: "Awla Home Decor — Considered Cookware & Home",
+    template: "%s | Awla Home Decor",
   },
   description:
     "Heirloom-grade cookware, kitchen accessories, and home décor — including Holiday & Hostess Gifts and curated gift sets.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Exception by K&I",
+    siteName: "Awla Home Decor",
     url: SITE_URL,
   },
   twitter: {

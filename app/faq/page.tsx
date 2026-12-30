@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
-  description: "Answers to common questions about Exception by K&I.",
+  description: "Answers to common questions about Awla Home Decor.",
   alternates: { canonical: "/faq" },
 };
 

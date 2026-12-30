@@ -1,4 +1,4 @@
-# Exception by K&I — Product Data Standard
+# Awla Home Decor — Product Data Standard
 
 The standard every Shopify product follows, so search engines, shopping feeds
 and AI shopping assistants can understand the catalog accurately. New products
@@ -16,7 +16,7 @@ product to the "missing data" list. An empty field is fine; a wrong one is not.
 |---|---|
 | **Title** | Follows the category formula in §2. Natural, readable, ≤ 70 characters, no pipes, no repeated words, no occasion words unless the design is specific to that occasion. |
 | **Handle** | Lowercase words describing the product. Set once at launch and **never changed after the URL is live**; if a change is unavoidable, create a URL redirect in the same step. |
-| **Vendor** | `Exception by K&I` |
+| **Vendor** | `Awla Home Decor` |
 | **Product type** | The plain product noun: `Serving Dish`, `Casserole`, `Cake Stand`, `Serving Tray`, `Sweets Box`, `Serving Bowl Set`, `Vanity Set`, `Dessert Stand`. Never an occasion or collection name. |
 | **Category** | Shopify Standard Product Taxonomy (see §6). Required. |
 | **Status** | `Draft` until the checklist in §9 passes. |
@@ -59,7 +59,7 @@ products.
 
 ## 4. SEO metadata
 
-- **SEO title**: `[Short product name] | Exception by K&I`, ≤ 60 characters.
+- **SEO title**: `[Short product name] | Awla Home Decor`, ≤ 60 characters.
 - **SEO description**: 120–155 characters, a complete sentence that ends
   cleanly (never cut off mid-word). What it is, the key feature, and the sizes
   or pieces.

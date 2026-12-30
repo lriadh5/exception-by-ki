@@ -1,4 +1,4 @@
-# Exception by K&I — Storefront
+# Awla Home Decor — Storefront
 
 Next.js (App Router) storefront. Runs in **preview mode** on a sample catalog
 until a Shopify store is connected — see [Connecting Shopify](#connecting-shopify).

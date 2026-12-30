@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   return {
     title: "Shop All",
-    description: "Browse every piece from Exception by K&I in one place.",
+    description: "Browse every piece from Awla Home Decor in one place.",
     alternates: { canonical: "/shop-all" },
     robots: isFiltered ? { index: false, follow: true } : undefined,
   };
@@ -57,7 +57,7 @@ export default async function ShopAllPage({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Shop All",
-          description: "Browse every piece from Exception by K&I in one place.",
+          description: "Browse every piece from Awla Home Decor in one place.",
           url: `${SITE_URL}/shop-all`,
           numberOfItems: allProducts.length,
         }}
@@ -67,7 +67,7 @@ export default async function ShopAllPage({
 
       <header className="mb-10 max-w-2xl">
         <h1 className="font-serif text-3xl mb-3">Shop All</h1>
-        <p className="text-ink-soft">Every piece from Exception by K&amp;I, in one place.</p>
+        <p className="text-ink-soft">Every piece from Awla Home Decor, in one place.</p>
       </header>
 
       {allProducts.length === 0 ? (

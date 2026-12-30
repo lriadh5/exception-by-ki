@@ -3,7 +3,7 @@ import type { Collection, Product } from "./types";
 /**
  * ⚠️ SAMPLE / PLACEHOLDER DATA — DEVELOPMENT ONLY ⚠️
  *
- * The photos below are real Exception by K&I product photography. The
+ * The photos below are real Awla Home Decor product photography. The
  * prices, materials, and stock counts are not — no real Shopify store is
  * connected yet, so this catalog exists so the storefront has something
  * real to render before one is. It is shaped to mirror the Shopify
