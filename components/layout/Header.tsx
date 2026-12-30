@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-line">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex items-center justify-between gap-6 h-20">
+        <div className="flex items-center justify-between gap-6 h-24">
           <button
             className="md:hidden text-ink"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -38,7 +38,7 @@ export function Header() {
             aria-label="Awla Home Decor — home"
             className="shrink-0 flex flex-col items-center"
           >
-            <Logo size={104} priority className="h-11 w-11 md:h-13 md:w-13" />
+            <Logo size={140} priority className="h-14 w-14 md:h-16 md:w-16" />
             <span className="text-[10px] md:text-xs tracking-[0.15em] uppercase text-brand-dark font-medium">
               USA
             </span>
