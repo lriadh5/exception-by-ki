@@ -18,7 +18,10 @@
 
 # exceptionbyki.com is kept as a domain alias after the rebrand so old
 # links keep working, but Netlify doesn't 301 an alias domain to the
-# primary one on its own — these rules make that explicit.
+# primary one on its own — these rules make that explicit. Plain-http
+# variants are included explicitly (not just https) since crawlers and
+# migration-validation tools often probe the bare http:// entry point
+# directly rather than relying on an https upgrade happening first.
 [[redirects]]
   from = "https://exceptionbyki.com/*"
   to = "https://awlahomedecor.com/:splat"
@@ -27,6 +30,18 @@
 
 [[redirects]]
   from = "https://www.exceptionbyki.com/*"
+  to = "https://awlahomedecor.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://exceptionbyki.com/*"
+  to = "https://awlahomedecor.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.exceptionbyki.com/*"
   to = "https://awlahomedecor.com/:splat"
   status = 301
   force = true
