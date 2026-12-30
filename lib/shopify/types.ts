@@ -39,18 +39,31 @@ export type ProductVariant = {
   image?: ProductImage;
 };
 
+/** One named section of a product's description, e.g. { heading: "Care", html: "<p>Hand wash.</p>" }. See lib/shopify/description.ts. */
+export type DescriptionSection = { heading: string; html: string };
+
 export type Product = {
   id: string;
   handle: string;
   title: string;
+  /** Flattened plain text — kept for search indexing and as a metadata fallback. Prefer descriptionIntroHtml/descriptionSections for display. */
   description: string;
+  /** Sanitized HTML for whatever came before the first section heading. */
+  descriptionIntroHtml: string;
+  /** The description's named sections (Materials, Care, ...) with "Dimensions" and any all-TBD section already removed — see lib/shopify/description.ts. */
+  descriptionSections: DescriptionSection[];
+  /** Plain-text real-world dimensions, when Shopify has them. Never "TBD" — see lib/shopify/description.ts. */
+  dimensions?: string;
+  /** Shopify's own SEO description (global.description_tag), when set — prefer this over `description` for <meta> tags. */
+  seoDescription?: string;
   collectionHandles: string[];
   images: ProductImage[];
   /** Option dimensions this product varies by (size, color, material, finish, ...). */
   options: ProductOption[];
   variants: ProductVariant[];
   occasion: string[];
-  material?: string;
+  /** Product category (Shopify's productType) — NOT a material despite the field's Shopify name; see lib/commerce/filter.ts. */
+  category?: string;
   careInstructions?: string;
 };
 
@@ -71,4 +84,6 @@ export type CartLine = {
   quantity: number;
   /** Stock snapshot at add-to-cart time, used to clamp quantity changes in the cart. */
   quantityAvailable: number;
+  /** Snapshot of the product's sale eligibility at add-to-cart time — see lib/commerce/sale.ts. */
+  onSale: boolean;
 };

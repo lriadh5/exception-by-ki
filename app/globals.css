@@ -99,3 +99,24 @@ h1, h2, h3, .font-serif {
     animation: none;
   }
 }
+
+/* Structured Shopify product description (Dimensions already promoted to
+   its own dt/dd — see lib/shopify/description.ts) — minimal list/paragraph
+   rhythm since Tailwind resets default ul/li styling. */
+.prose-description p + p {
+  margin-top: 0.75em;
+}
+.prose-description ul,
+.prose-description ol {
+  margin-top: 0.5em;
+  padding-left: 1.25em;
+}
+.prose-description ul {
+  list-style: disc;
+}
+.prose-description ol {
+  list-style: decimal;
+}
+.prose-description li + li {
+  margin-top: 0.25em;
+}

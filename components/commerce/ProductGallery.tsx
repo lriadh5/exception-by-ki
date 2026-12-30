@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ProductImage } from "@/lib/shopify/types";
 import { ProductSwatch } from "./ProductSwatch";
+import { ProductLightbox } from "./ProductLightbox";
 
 /**
  * Featured image + thumbnail strip. Falls back to a single ProductSwatch
@@ -26,6 +27,7 @@ export function ProductGallery({
 }) {
   const [manualImage, setManualImage] = useState<ProductImage | null>(null);
   const [prevActiveImage, setPrevActiveImage] = useState(activeImage);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   // A new variant selection always wins over a prior manual thumbnail
   // click — otherwise picking a design after browsing thumbnails would
@@ -38,10 +40,23 @@ export function ProductGallery({
   }
 
   const active = manualImage ?? activeImage ?? images[0];
+  const activeIndex = images.findIndex((img) => (active.url ? img.url === active.url : img === active));
+  const startIndex = activeIndex >= 0 ? activeIndex : 0;
 
   return (
     <div>
-      <ProductSwatch image={active} className="aspect-square rounded-sm" priority />
+      <button
+        type="button"
+        onClick={() => setLightboxOpen(true)}
+        aria-label="View full screen"
+        className="block w-full cursor-zoom-in"
+      >
+        <ProductSwatch image={active} className="aspect-square rounded-sm" priority />
+      </button>
+
+      {lightboxOpen && (
+        <ProductLightbox images={images} startIndex={startIndex} onClose={() => setLightboxOpen(false)} />
+      )}
 
       {images.length > 1 && (
         <div className="mt-3 grid grid-cols-5 gap-2" role="tablist" aria-label="Product images">

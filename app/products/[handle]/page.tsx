@@ -24,13 +24,14 @@ export async function generateMetadata({
   const { handle } = await params;
   const product = await getProduct(handle);
   if (!product) return {};
+  const description = product.seoDescription || product.description;
   return {
     title: product.title,
-    description: product.description,
+    description,
     alternates: { canonical: `/products/${product.handle}` },
     openGraph: {
       title: product.title,
-      description: product.description,
+      description,
     },
   };
 }

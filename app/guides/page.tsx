@@ -4,12 +4,17 @@ import { listGuides } from "@/lib/content/client";
 import { Breadcrumbs } from "@/components/commerce/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/env";
+
+const title = "Guides & Inspiration";
+const description =
+  "Styling ideas, care guides, and gathering inspiration from Awla Home Decor — built around the pieces in our catalog, not around a sales pitch.";
 
 export const metadata: Metadata = {
-  title: "Guides & Inspiration",
-  description:
-    "Styling ideas, care guides, and gathering inspiration from Awla Home Decor — built around the pieces in our catalog, not around a sales pitch.",
+  title,
+  description,
   alternates: { canonical: "/guides" },
+  openGraph: { title, description, url: `${SITE_URL}/guides` },
 };
 
 export default async function GuidesIndexPage() {

@@ -12,9 +12,9 @@ export default function AboutPage() {
     <LegalPage title="About Awla Home Decor">
       <p>
         Awla Home Decor makes cookware, kitchen accessories, and home décor built to be kept
-        — not replaced. We favor honest materials (cast iron, brass, copper, stainless steel)
-        and construction that holds up to daily use, from a weeknight skillet to the pieces that
-        come out for holiday hosting.
+        — not replaced. We favor honest materials (olive wood, stainless steel, ceramic, glass,
+        with brass accents on a few pieces) and construction that holds up to daily use, from an
+        everyday serving board to the pieces that come out for holiday hosting.
       </p>
       <h2>What we make</h2>
       <p>

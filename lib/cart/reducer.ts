@@ -1,5 +1,6 @@
 import type { CartLine } from "@/lib/shopify/types";
 import { clampQuantity } from "@/lib/shopify/variant";
+import { salePrice } from "@/lib/commerce/sale";
 
 export type CartState = {
   lines: CartLine[];
@@ -118,7 +119,7 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
 }
 
 export function cartSubtotal(lines: CartLine[]): number {
-  return lines.reduce((sum, l) => sum + l.price.amount * l.quantity, 0);
+  return lines.reduce((sum, l) => sum + (l.onSale ? salePrice(l.price).amount : l.price.amount) * l.quantity, 0);
 }
 
 export function cartTotalQuantity(lines: CartLine[]): number {

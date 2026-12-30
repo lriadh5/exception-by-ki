@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Product } from "@/lib/shopify/types";
 import { formatMoney } from "@/lib/format";
+import { isOnSale, salePrice } from "@/lib/commerce/sale";
 import { ProductSwatch } from "./ProductSwatch";
 import { WishlistButton } from "./WishlistButton";
 
 export function ProductCard({ product }: { product: Product }) {
   const price = product.variants[0]?.price;
+  const onSale = price && isOnSale(product);
   return (
     <Link
       href={`/products/${product.handle}`}
@@ -26,7 +28,14 @@ export function ProductCard({ product }: { product: Product }) {
           {product.title}
         </h3>
         {price && (
-          <p className="text-sm text-ink-soft">{formatMoney(price)}</p>
+          onSale ? (
+            <p className="text-sm flex items-baseline gap-1.5">
+              <span className="text-ink">{formatMoney(salePrice(price))}</span>
+              <span className="text-ink-soft/70 line-through">{formatMoney(price)}</span>
+            </p>
+          ) : (
+            <p className="text-sm text-ink-soft">{formatMoney(price)}</p>
+          )
         )}
       </div>
     </Link>

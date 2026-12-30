@@ -12,9 +12,10 @@ import { Breadcrumbs } from "@/components/commerce/Breadcrumbs";
 import { Pagination } from "@/components/commerce/Pagination";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, collectionPageSchema } from "@/lib/seo/schema";
-import { parseSortParam, sortProducts, SORT_KEYS, SORT_LABELS } from "@/lib/commerce/sort";
-import { collectMaterials, filterByMaterial } from "@/lib/commerce/filter";
+import { parseSortParam, sortProducts } from "@/lib/commerce/sort";
+import { collectCategories, filterByCategory } from "@/lib/commerce/filter";
 import { paginate, parsePageParam } from "@/lib/commerce/pagination";
+import { ProductFilterBar } from "@/components/commerce/ProductFilterBar";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -37,7 +38,7 @@ export async function generateMetadata({
 
   // Filtered/sorted/paginated views are index-diluting duplicates of the
   // base collection page — keep only the canonical URL indexable.
-  const isFiltered = Boolean(sp.sort || sp.material || sp.page);
+  const isFiltered = Boolean(sp.sort || sp.category || sp.page);
 
   return {
     title: collection.title,
@@ -65,12 +66,12 @@ export default async function CollectionPage({
   if (!collection) notFound();
 
   const sort = parseSortParam(sp.sort);
-  const materials = collectMaterials(allProducts);
-  const filtered = filterByMaterial(allProducts, sp.material);
+  const categories = collectCategories(allProducts);
+  const filtered = filterByCategory(allProducts, sp.category);
   const sorted = sortProducts(filtered, sort);
   const { items: products, page, totalPages } = paginate(sorted, parsePageParam(sp.page));
 
-  const activeMaterial = Array.isArray(sp.material) ? sp.material[0] : sp.material;
+  const activeCategory = Array.isArray(sp.category) ? sp.category[0] : sp.category;
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16">
@@ -104,46 +105,12 @@ export default async function CollectionPage({
         <p className="text-ink-soft">New pieces are on their way to this collection.</p>
       ) : (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-line text-sm">
-            {materials.length > 1 ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-ink-soft mr-1">Material:</span>
-                <a
-                  href={`/collections/${handle}`}
-                  className={!activeMaterial ? "text-ink underline" : "text-ink-soft hover:text-ink"}
-                >
-                  All
-                </a>
-                {materials.map((m) => (
-                  <a
-                    key={m}
-                    href={`/collections/${handle}?material=${encodeURIComponent(m)}`}
-                    className={activeMaterial === m ? "text-ink underline" : "text-ink-soft hover:text-ink"}
-                  >
-                    {m}
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <span />
-            )}
-
-            <div className="flex items-center gap-2">
-              <span className="text-ink-soft">Sort:</span>
-              {SORT_KEYS.map((key) => (
-                <a
-                  key={key}
-                  href={`/collections/${handle}?${new URLSearchParams({
-                    ...(activeMaterial ? { material: activeMaterial } : {}),
-                    ...(key !== "relevance" ? { sort: key } : {}),
-                  }).toString()}`}
-                  className={sort === key ? "text-ink underline" : "text-ink-soft hover:text-ink"}
-                >
-                  {SORT_LABELS[key]}
-                </a>
-              ))}
-            </div>
-          </div>
+          <ProductFilterBar
+            basePath={`/collections/${handle}`}
+            categories={categories}
+            activeCategory={activeCategory}
+            sort={sort}
+          />
 
           {products.length === 0 ? (
             <p className="text-ink-soft">No pieces match that filter yet.</p>

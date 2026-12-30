@@ -13,6 +13,7 @@ export function organizationSchema() {
     name: BRAND_NAME,
     legalName: LEGAL_NAME,
     url: SITE_URL,
+    logo: `${SITE_URL}/awla-logo.png`,
     email: "awlahomedecor@gmail.com",
     telephone: "+1-202-817-7226",
   };
@@ -59,10 +60,10 @@ export function productSchema(product: Product, reviewSummary?: ReviewSummary) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: product.description,
+    description: product.seoDescription || product.description,
     url: `${SITE_URL}/products/${product.handle}`,
     brand: { "@type": "Brand", name: BRAND_NAME },
-    ...(product.material ? { material: product.material } : {}),
+    ...(product.category ? { category: product.category } : {}),
     ...(product.images[0]?.url
       ? {
           image: product.images

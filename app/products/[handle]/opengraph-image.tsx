@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getProduct } from "@/lib/shopify/client";
+import { getLogoDataUri } from "@/lib/seo/og-logo";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -26,9 +27,7 @@ export default async function Image({ params }: { params: Promise<{ handle: stri
           color: "#f8f3e7",
         }}
       >
-        <div style={{ fontSize: 22, letterSpacing: 6, color: "#b6c7b8", display: "flex" }}>
-          AWLA HOME DECOR
-        </div>
+        <img src={getLogoDataUri()} width={64} height={64} alt="" style={{ borderRadius: 9999 }} />
         <div style={{ fontSize: 56, marginTop: 16, maxWidth: 900, display: "flex" }}>
           {product?.title ?? "Awla Home Decor"}
         </div>

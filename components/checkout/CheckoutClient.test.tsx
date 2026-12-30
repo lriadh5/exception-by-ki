@@ -16,6 +16,7 @@ const seededLine: CartLine = {
   image: { alt: "Mirror Rectangular Trays, Set of Two", from: "#cfd1d2", to: "#95989a" },
   quantity: 1,
   quantityAvailable: 22,
+  onSale: false,
 };
 
 function seedCart(lines: CartLine[]) {

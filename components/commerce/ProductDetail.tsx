@@ -36,7 +36,12 @@ export function ProductDetail({ product, guides }: { product: Product; guides: C
             className="mt-1 shrink-0"
           />
         </div>
-        <p className="text-ink-soft mb-8">{product.description}</p>
+        {product.descriptionIntroHtml && (
+          <div
+            className="prose-description text-ink-soft mb-8"
+            dangerouslySetInnerHTML={{ __html: product.descriptionIntroHtml }}
+          />
+        )}
 
         <AddToCartForm
           product={product}
@@ -46,10 +51,16 @@ export function ProductDetail({ product, guides }: { product: Product; guides: C
         />
 
         <dl className="mt-10 space-y-3 border-t border-line pt-6 text-sm">
-          {product.material && (
+          {product.category && (
             <div className="flex justify-between">
-              <dt className="text-ink-soft">Material</dt>
-              <dd className="text-ink">{product.material}</dd>
+              <dt className="text-ink-soft">Category</dt>
+              <dd className="text-ink">{product.category}</dd>
+            </div>
+          )}
+          {product.dimensions && (
+            <div className="flex justify-between gap-8">
+              <dt className="text-ink-soft shrink-0">Dimensions</dt>
+              <dd className="text-ink text-right">{product.dimensions}</dd>
             </div>
           )}
           {product.careInstructions && (
@@ -59,6 +70,20 @@ export function ProductDetail({ product, guides }: { product: Product; guides: C
             </div>
           )}
         </dl>
+
+        {product.descriptionSections.length > 0 && (
+          <div className="mt-8 space-y-6 border-t border-line pt-6">
+            {product.descriptionSections.map((section) => (
+              <div key={section.heading}>
+                <h2 className="font-serif text-lg mb-2">{section.heading}</h2>
+                <div
+                  className="prose-description text-ink-soft text-sm"
+                  dangerouslySetInnerHTML={{ __html: section.html }}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {guides.length > 0 && (
           <p className="mt-6 text-sm text-ink-soft">

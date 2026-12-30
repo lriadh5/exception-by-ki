@@ -47,7 +47,12 @@ export const collections: Collection[] = [
   },
 ];
 
-export const products: Product[] = [
+type MockProductInput = Omit<
+  Product,
+  "descriptionIntroHtml" | "descriptionSections" | "dimensions" | "category" | "seoDescription"
+> & { material: string };
+
+const rawProducts: MockProductInput[] = [
   {
     id: "gid://mock/Product/1",
     handle: "hand-hammered-silver-casserole",
@@ -482,6 +487,13 @@ export const products: Product[] = [
     ],
   },
 ];
+
+export const products: Product[] = rawProducts.map(({ material, ...rest }) => ({
+  ...rest,
+  category: material,
+  descriptionIntroHtml: `<p>${rest.description}</p>`,
+  descriptionSections: [],
+}));
 
 export function getAllProducts(): Product[] {
   return products;

@@ -9,10 +9,9 @@ export const metadata: Metadata = {
 
 export default function TermsConditionsPage() {
   return (
-    <LegalPage title="Terms & Conditions" updated="November 26, 2026">
+    <LegalPage title="Terms & Conditions" updated="December 30, 2026">
       <p>
         This page is provided for informational purposes and is not a substitute for legal advice.
-        We review it periodically with counsel.
       </p>
       <h2>Use of this site</h2>
       <p>

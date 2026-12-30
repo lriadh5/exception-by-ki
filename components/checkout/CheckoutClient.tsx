@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart/cart-context";
 import { formatMoney } from "@/lib/format";
+import { salePrice } from "@/lib/commerce/sale";
 import { ProductSwatch } from "@/components/commerce/ProductSwatch";
 
 /**
@@ -111,10 +112,11 @@ export function CheckoutClient() {
               <div className="flex-1 text-sm">
                 <p className="text-ink">{line.title}</p>
                 <p className="text-ink-soft">Qty {line.quantity}</p>
+                {line.onSale && <p className="text-xs text-brand-dark uppercase tracking-wide">20% off</p>}
               </div>
               <p className="text-sm text-ink">
                 {formatMoney({
-                  amount: line.price.amount * line.quantity,
+                  amount: (line.onSale ? salePrice(line.price).amount : line.price.amount) * line.quantity,
                   currencyCode: line.price.currencyCode,
                 })}
               </p>

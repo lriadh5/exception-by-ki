@@ -7,7 +7,12 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
     handle
     title
     description
+    descriptionHtml
     productType
+    seo {
+      title
+      description
+    }
     images(first: 50) {
       edges {
         node {

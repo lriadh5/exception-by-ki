@@ -9,6 +9,7 @@ const skillet: NewCartLine = {
   price: { amount: 135, currencyCode: "USD" },
   image: { alt: "Mirror Rectangular Trays, Set of Two", from: "#cfd1d2", to: "#95989a" },
   quantityAvailable: 22,
+  onSale: false,
 };
 
 const lowStock: NewCartLine = {
@@ -19,6 +20,7 @@ const lowStock: NewCartLine = {
   price: { amount: 95, currencyCode: "USD" },
   image: { alt: "Hand-Pierced Silver Sweets Box", from: "#c7c9cb", to: "#7d7f81" },
   quantityAvailable: 2,
+  onSale: false,
 };
 
 describe("cartReducer / ADD_LINE", () => {

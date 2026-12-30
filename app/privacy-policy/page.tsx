@@ -9,11 +9,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 26, 2026">
+    <LegalPage title="Privacy Policy" updated="December 30, 2026">
       <p>
         This policy is provided for informational purposes and is not a substitute for legal
-        advice. We review it periodically with counsel, including for GDPR/CCPA obligations across
-        our regions of operation.
+        advice.
       </p>
       <h2>What we collect</h2>
       <p>
