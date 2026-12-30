@@ -1,4 +1,4 @@
-const CONSENT_STORAGE_KEY = "exception-by-ki-consent";
+const CONSENT_STORAGE_KEY = "awla-home-decor-consent";
 
 export type AnalyticsEvent =
   | { name: "view_item"; payload: { productHandle: string; price: number } }

@@ -3,17 +3,16 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Exception by K&I collects, uses, and protects your data.",
+  description: "How Awla Home Decor collects, uses, and protects your data.",
   alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 26, 2026">
+    <LegalPage title="Privacy Policy" updated="December 30, 2026">
       <p>
         This policy is provided for informational purposes and is not a substitute for legal
-        advice. We review it periodically with counsel, including for GDPR/CCPA obligations across
-        our regions of operation.
+        advice.
       </p>
       <h2>What we collect</h2>
       <p>
@@ -32,7 +31,7 @@ export default function PrivacyPolicyPage() {
       <h2>Your rights</h2>
       <p>
         Depending on your location, you may have rights to access, correct, or delete your data.
-        Contact us at <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a> to
+        Contact us at <a href="mailto:awlahomedecor@gmail.com">awlahomedecor@gmail.com</a> to
         exercise these rights.
       </p>
     </LegalPage>

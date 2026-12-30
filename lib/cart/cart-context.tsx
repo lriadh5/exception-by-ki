@@ -35,7 +35,7 @@ type CartContextValue = {
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "exception-by-ki-cart";
+const STORAGE_KEY = "awla-home-decor-cart";
 
 export function CartProvider({
   children,

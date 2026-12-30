@@ -1,4 +1,5 @@
 import type { Collection, Product } from "./types";
+import { parseProductDescription } from "./description";
 
 // Minimal shapes for the fields we query — not the full Storefront API schema.
 type ShopifyMoney = { amount: string; currencyCode: string };
@@ -19,7 +20,9 @@ type ShopifyProductNode = {
   handle: string;
   title: string;
   description: string;
+  descriptionHtml: string;
   productType: string | null;
+  seo: { title: string | null; description: string | null } | null;
   images: ShopifyEdge<{ url: string; altText: string | null }>;
   options: { name: string; values: string[] }[];
   variants: ShopifyEdge<ShopifyVariantNode>;
@@ -37,6 +40,7 @@ type ShopifyCollectionNode = {
 const FALLBACK_GRADIENT = { from: "#e4dccb", to: "#f1ebe1" };
 
 export function mapShopifyProduct(node: ShopifyProductNode): Product {
+  const parsed = parseProductDescription(node.descriptionHtml);
   const images =
     node.images.edges.length > 0
       ? node.images.edges.map((e) => ({
@@ -51,10 +55,14 @@ export function mapShopifyProduct(node: ShopifyProductNode): Product {
     handle: node.handle,
     title: node.title,
     description: node.description,
+    descriptionIntroHtml: parsed.introHtml,
+    descriptionSections: parsed.sections,
+    dimensions: parsed.dimensions,
+    seoDescription: node.seo?.description || undefined,
     collectionHandles: node.collections.edges.map((e) => e.node.handle),
     images,
     options: node.options,
-    material: node.productType || undefined,
+    category: node.productType || undefined,
     careInstructions: undefined,
     occasion: [],
     variants: node.variants.edges.map((e) => ({

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Product, ProductVariant } from "@/lib/shopify/types";
 import { formatMoney } from "@/lib/format";
 import { useCart } from "@/lib/cart/cart-context";
+import { isOnSale, salePrice } from "@/lib/commerce/sale";
 import {
   clampQuantity,
   isOptionValueAvailable,
@@ -34,6 +35,7 @@ export function AddToCartForm({
 
   const inStock = Boolean(variant && variant.available && variant.quantityAvailable > 0);
   const maxQuantity = variant ? clampQuantity(variant.quantityAvailable, variant.quantityAvailable) : 1;
+  const onSale = isOnSale(product);
 
   function selectOption(name: string, value: string) {
     onSelectOption(name, value);
@@ -56,6 +58,7 @@ export function AddToCartForm({
         price: variant.price,
         image: product.images[0],
         quantityAvailable: variant.quantityAvailable,
+        onSale,
       },
       quantity
     );
@@ -65,7 +68,19 @@ export function AddToCartForm({
 
   return (
     <div className="space-y-6">
-      <p className="text-2xl text-ink">{variant ? formatMoney(variant.price) : "—"}</p>
+      {variant ? (
+        onSale ? (
+          <p className="flex items-baseline gap-2">
+            <span className="text-2xl text-ink">{formatMoney(salePrice(variant.price))}</span>
+            <span className="text-sm text-ink-soft line-through">{formatMoney(variant.price)}</span>
+            <span className="text-xs text-brand-dark uppercase tracking-wide">20% off</span>
+          </p>
+        ) : (
+          <p className="text-2xl text-ink">{formatMoney(variant.price)}</p>
+        )
+      ) : (
+        <p className="text-2xl text-ink">—</p>
+      )}
 
       {product.options.map((option) => (
         <fieldset key={option.name}>

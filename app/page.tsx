@@ -21,9 +21,9 @@ export default async function HomePage() {
         <div className="relative w-full flex flex-col md:flex-row md:h-[70vh]">
           <div className="relative z-10 bg-brand-dark text-paper px-8 py-16 md:py-0 md:w-[42%] flex flex-col justify-center gap-5">
             <div>
-              <p className="font-serif italic text-2xl text-paper leading-none">Exception</p>
+              <p className="font-serif italic text-2xl text-paper leading-none">Awla</p>
               <p className="text-xs tracking-[0.2em] uppercase text-paper/70 mt-1">
-                by K&amp;I
+                Home Decor
               </p>
               <p className="text-[10px] tracking-[0.3em] uppercase text-paper/50 mt-1">USA</p>
             </div>

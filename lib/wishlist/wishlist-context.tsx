@@ -17,7 +17,7 @@ type WishlistContextValue = {
 };
 
 const WishlistContext = createContext<WishlistContextValue | null>(null);
-const STORAGE_KEY = "exception-by-ki-wishlist";
+const STORAGE_KEY = "awla-home-decor-wishlist";
 
 /**
  * Client-only "save for later" list, persisted to localStorage. Deliberately

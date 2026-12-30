@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/commerce/Breadcrumbs";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/env";
 
 export async function generateStaticParams() {
   const guides = await listGuides();
@@ -28,6 +29,7 @@ export async function generateMetadata({
     openGraph: {
       title: guide.metaTitle ?? guide.title,
       description: guide.metaDescription,
+      url: `${SITE_URL}/guides/${guide.slug}`,
     },
   };
 }

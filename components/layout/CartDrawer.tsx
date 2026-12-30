@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart/cart-context";
 import { formatMoney } from "@/lib/format";
+import { salePrice } from "@/lib/commerce/sale";
 import { ProductSwatch } from "@/components/commerce/ProductSwatch";
 import { clampQuantity } from "@/lib/shopify/variant";
 
@@ -152,9 +153,16 @@ export function CartDrawer() {
                         {line.variantTitle}
                       </p>
                     )}
-                    <p className="text-sm text-ink-soft">
-                      {formatMoney(line.price)}
-                    </p>
+                    {line.onSale ? (
+                      <p className="text-sm flex items-baseline gap-1.5">
+                        <span className="text-ink">{formatMoney(salePrice(line.price))}</span>
+                        <span className="text-ink-soft/70 line-through">{formatMoney(line.price)}</span>
+                      </p>
+                    ) : (
+                      <p className="text-sm text-ink-soft">
+                        {formatMoney(line.price)}
+                      </p>
+                    )}
                     {line.quantityAvailable <= 5 && (
                       <p className="text-xs text-warning">
                         Only {line.quantityAvailable} left

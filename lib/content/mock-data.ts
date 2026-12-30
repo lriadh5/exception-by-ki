@@ -102,7 +102,7 @@ export const contentRecords: ContentRecord[] = [
     slug: "wedding-gift-ideas",
     contentType: "guide",
     status: "published",
-    title: "Wedding Gift Ideas from Exception by K&I",
+    title: "Wedding Gift Ideas from Awla Home Decor",
     metaTitle: "Wedding Gift Ideas — Considered Cookware & Serveware",
     metaDescription:
       "Real wedding gift ideas from our catalog — hand-hammered cookware, mirror serveware, and a crystal blossom vanity set, with real prices.",

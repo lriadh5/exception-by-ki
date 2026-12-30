@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { primaryNav } from "@/lib/nav";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
+import { Logo } from "@/components/layout/Logo";
 
 const helpLinks = [
   { title: "FAQ", href: "/faq" },
@@ -27,16 +27,21 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16 grid grid-cols-1 md:grid-cols-6 gap-10">
         <div className="md:col-span-2 space-y-6">
           <div>
-            <Image src="/logo.png" alt="Exception by K&amp;I" width={88} height={52} className="h-10 w-auto" />
+            <Logo size={80} className="h-10 w-10" />
             <p className="text-sm text-ink-soft max-w-sm mt-3">
               Considered cookware, kitchen accessories, and home décor for
               everyday tables and the occasions that matter.
             </p>
             <address className="not-italic text-sm text-ink-soft space-y-1 mt-4">
-              <p>Exception by K&amp;I LLC</p>
+              <p>Northgate Trading LLC, doing business as Awla Home Decor</p>
               <p>
-                <a href="mailto:exceptionbyki@gmail.com" className="hover:text-ink">
-                  exceptionbyki@gmail.com
+                <a href="mailto:awlahomedecor@gmail.com" className="hover:text-ink">
+                  awlahomedecor@gmail.com
+                </a>
+              </p>
+              <p>
+                <a href="tel:+12028177226" className="hover:text-ink">
+                  202-817-7226
                 </a>
               </p>
             </address>
@@ -101,7 +106,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line px-6 py-6 text-center text-xs text-ink-soft">
-        © {new Date().getFullYear()} Exception by K&amp;I. All rights reserved.
+        © {new Date().getFullYear()} Awla Home Decor. All rights reserved.
       </div>
     </footer>
   );

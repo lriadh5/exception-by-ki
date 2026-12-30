@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Warranty",
-  description: "Warranty coverage for Exception by K&I cookware and home goods.",
+  description: "Warranty coverage for Awla Home Decor cookware and home goods.",
   alternates: { canonical: "/warranty" },
 };
 
@@ -20,7 +20,7 @@ export default function WarrantyPage() {
       <p>Damage from misuse, improper care (see Care Guides), or use outside the product&apos;s intended purpose.</p>
       <h2>Making a claim</h2>
       <p>
-        Email <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a> with your
+        Email <a href="mailto:awlahomedecor@gmail.com">awlahomedecor@gmail.com</a> with your
         order number and a description (or photo) of the issue, and we&apos;ll help from there.
       </p>
     </LegalPage>

@@ -18,7 +18,7 @@ type RecentlyViewedContextValue = {
 };
 
 const RecentlyViewedContext = createContext<RecentlyViewedContextValue | null>(null);
-const STORAGE_KEY = "exception-by-ki-recently-viewed";
+const STORAGE_KEY = "awla-home-decor-recently-viewed";
 
 export function RecentlyViewedProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<RecentlyViewedItem[]>([]);

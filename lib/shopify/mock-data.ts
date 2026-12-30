@@ -3,7 +3,7 @@ import type { Collection, Product } from "./types";
 /**
  * ⚠️ SAMPLE / PLACEHOLDER DATA — DEVELOPMENT ONLY ⚠️
  *
- * The photos below are real Exception by K&I product photography. The
+ * The photos below are real Awla Home Decor product photography. The
  * prices, materials, and stock counts are not — no real Shopify store is
  * connected yet, so this catalog exists so the storefront has something
  * real to render before one is. It is shaped to mirror the Shopify
@@ -47,7 +47,12 @@ export const collections: Collection[] = [
   },
 ];
 
-export const products: Product[] = [
+type MockProductInput = Omit<
+  Product,
+  "descriptionIntroHtml" | "descriptionSections" | "dimensions" | "category" | "seoDescription"
+> & { material: string };
+
+const rawProducts: MockProductInput[] = [
   {
     id: "gid://mock/Product/1",
     handle: "hand-hammered-silver-casserole",
@@ -482,6 +487,13 @@ export const products: Product[] = [
     ],
   },
 ];
+
+export const products: Product[] = rawProducts.map(({ material, ...rest }) => ({
+  ...rest,
+  category: material,
+  descriptionIntroHtml: `<p>${rest.description}</p>`,
+  descriptionSections: [],
+}));
 
 export function getAllProducts(): Product[] {
   return products;

@@ -17,7 +17,7 @@ function warnOnceAboutSampleReviews() {
   if (hasWarnedAboutSampleReviews || process.env.NODE_ENV === "production") return;
   hasWarnedAboutSampleReviews = true;
   console.warn(
-    "[exception-by-ki] Using sample review data (lib/reviews/mock-data.ts) — " +
+    "[awla-home-decor] Using sample review data (lib/reviews/mock-data.ts) — " +
       "no reviews provider connected. See README \"Prepared, not built\"."
   );
 }

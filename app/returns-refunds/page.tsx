@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Returns & Refunds",
-  description: "Return and refund policy for Exception by K&I.",
+  description: "Return and refund policy for Awla Home Decor.",
   alternates: { canonical: "/returns-refunds" },
 };
 
@@ -26,7 +26,7 @@ export default function ReturnsRefundsPage() {
       <p>Gift cards and final-sale items can&apos;t be returned.</p>
       <h2>How to start a return</h2>
       <p>
-        Email <a href="mailto:exceptionbyki@gmail.com">exceptionbyki@gmail.com</a> with your
+        Email <a href="mailto:awlahomedecor@gmail.com">awlahomedecor@gmail.com</a> with your
         order number, and we&apos;ll send you return instructions.
       </p>
     </LegalPage>

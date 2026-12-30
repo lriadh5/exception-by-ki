@@ -4,7 +4,7 @@ import { CheckoutClient } from "./CheckoutClient";
 import { CartProvider } from "@/lib/cart/cart-context";
 import type { CartLine } from "@/lib/shopify/types";
 
-const STORAGE_KEY = "exception-by-ki-cart";
+const STORAGE_KEY = "awla-home-decor-cart";
 
 const seededLine: CartLine = {
   lineId: "line-1",
@@ -16,6 +16,7 @@ const seededLine: CartLine = {
   image: { alt: "Mirror Rectangular Trays, Set of Two", from: "#cfd1d2", to: "#95989a" },
   quantity: 1,
   quantityAvailable: 22,
+  onSale: false,
 };
 
 function seedCart(lines: CartLine[]) {

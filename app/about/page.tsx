@@ -3,18 +3,18 @@ import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "The story behind Exception by K&I.",
+  description: "The story behind Awla Home Decor.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
-    <LegalPage title="About Exception by K&I">
+    <LegalPage title="About Awla Home Decor">
       <p>
-        Exception by K&amp;I makes cookware, kitchen accessories, and home décor built to be kept
-        — not replaced. We favor honest materials (cast iron, brass, copper, stainless steel)
-        and construction that holds up to daily use, from a weeknight skillet to the pieces that
-        come out for holiday hosting.
+        Awla Home Decor makes cookware, kitchen accessories, and home décor built to be kept
+        — not replaced. We favor honest materials (olive wood, stainless steel, ceramic, glass,
+        with brass accents on a few pieces) and construction that holds up to daily use, from an
+        everyday serving board to the pieces that come out for holiday hosting.
       </p>
       <h2>What we make</h2>
       <p>
@@ -23,7 +23,7 @@ export default function AboutPage() {
         with new categories added as the collection grows.
       </p>
       <h2>Company details</h2>
-      <p>Exception by K&amp;I is operated by Exception by K&amp;I LLC, Gainesville, VA.</p>
+      <p>Awla Home Decor is operated by Northgate Trading LLC, Chantilly, VA.</p>
     </LegalPage>
   );
 }
