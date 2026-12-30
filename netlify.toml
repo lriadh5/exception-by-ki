@@ -15,3 +15,18 @@
 # NEXT_PUBLIC_SITE_URL set in Netlify's environment variables.
 [context."claude/awla-home-decor-rebrand".environment]
   NEXT_PUBLIC_SITE_URL = "https://awlahomedecor.com"
+
+# exceptionbyki.com is kept as a domain alias after the rebrand so old
+# links keep working, but Netlify doesn't 301 an alias domain to the
+# primary one on its own — these rules make that explicit.
+[[redirects]]
+  from = "https://exceptionbyki.com/*"
+  to = "https://awlahomedecor.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.exceptionbyki.com/*"
+  to = "https://awlahomedecor.com/:splat"
+  status = 301
+  force = true
