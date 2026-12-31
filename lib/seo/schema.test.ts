@@ -33,10 +33,10 @@ describe("breadcrumbSchema", () => {
 describe("productSchema", () => {
   const casserole = getProductByHandle("hand-hammered-silver-casserole") as Product;
 
-  it("computes low/high price across variants and marks in-stock when any variant has stock", () => {
+  it("computes low/high price across variants using the sale price (matches what the page shows), and marks in-stock when any variant has stock", () => {
     const schema = productSchema(casserole);
-    expect(schema.offers.lowPrice).toBe(245);
-    expect(schema.offers.highPrice).toBe(315);
+    expect(schema.offers.lowPrice).toBe(196); // 245 * (1 - 20%)
+    expect(schema.offers.highPrice).toBe(252); // 315 * (1 - 20%)
     expect(schema.offers.availability).toBe("https://schema.org/InStock");
   });
 

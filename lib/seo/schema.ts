@@ -2,6 +2,7 @@ import { SITE_URL } from "@/lib/env";
 import type { Collection, Product } from "@/lib/shopify/types";
 import type { ReviewSummary } from "@/lib/reviews/types";
 import type { ContentRecord } from "@/lib/content/types";
+import { isOnSale, salePrice } from "@/lib/commerce/sale";
 
 const BRAND_NAME = "Awla Home Decor";
 const LEGAL_NAME = "Northgate Trading LLC";
@@ -52,7 +53,8 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 export function productSchema(product: Product, reviewSummary?: ReviewSummary) {
-  const prices = product.variants.map((v) => v.price.amount);
+  const onSale = isOnSale(product);
+  const prices = product.variants.map((v) => (onSale ? salePrice(v.price).amount : v.price.amount));
   const inStock = product.variants.some((v) => v.available && v.quantityAvailable > 0);
   const currency = product.variants[0]?.price.currencyCode ?? "USD";
 

@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getCollection, getProduct, listAllProducts, listProductsByCollection } from "@/lib/shopify/client";
 import { getGuidesForProduct } from "@/lib/content/client";
 import { ProductDetail } from "@/components/commerce/ProductDetail";
+import { ProductDetailFromQuery } from "@/components/commerce/ProductDetailFromQuery";
 import { Breadcrumbs } from "@/components/commerce/Breadcrumbs";
 import { RecentlyViewedStrip } from "@/components/commerce/RecentlyViewedStrip";
 import { ProductCard } from "@/components/commerce/ProductCard";
@@ -74,7 +76,16 @@ export default async function ProductPage({
         ]}
       />
 
-      <ProductDetail product={product} guides={guides} />
+      {/*
+        ProductDetailFromQuery reads ?variant= (e.g. from the product feed's
+        multi-variant links) client-side. Wrapping it in Suspense keeps this
+        page statically generated — the fallback is the same default-variant
+        view a direct /products/{handle} visit gets, so there's no flash of
+        unrelated content before hydration picks up the query param.
+      */}
+      <Suspense fallback={<ProductDetail product={product} guides={guides} />}>
+        <ProductDetailFromQuery product={product} guides={guides} />
+      </Suspense>
 
       {recommendations.length > 0 && (
         <section className="mt-20 border-t border-line pt-10">
