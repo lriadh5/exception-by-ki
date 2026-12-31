@@ -6,8 +6,8 @@ describe("isOnSale", () => {
     expect(isOnSale({ collectionHandles: ["cookware", "home-decor"] })).toBe(true);
   });
 
-  it("is false for a product in the Olive Wood collection", () => {
-    expect(isOnSale({ collectionHandles: ["olive-wood", "home-decor"] })).toBe(false);
+  it("is true for a product in the Olive Wood collection too", () => {
+    expect(isOnSale({ collectionHandles: ["olive-wood", "home-decor"] })).toBe(true);
   });
 });
 

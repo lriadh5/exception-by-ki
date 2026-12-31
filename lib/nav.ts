@@ -1,4 +1,4 @@
-// Mirrors the live Shopify collection handles (store: 51dei5-bb.myshopify.com).
+// Mirrors the live Shopify collection handles (store: auej6c-41.myshopify.com).
 // Update here if collections are renamed/added/removed in Shopify — this
 // drives both the header nav and the footer "Shop" column.
 export interface NavLink {
