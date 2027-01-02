@@ -1,4 +1,5 @@
 import type { Product, ProductVariant } from "./types";
+import { numericId } from "./gid";
 
 export type OptionSelections = Record<string, string>;
 
@@ -7,6 +8,24 @@ export function defaultSelections(product: Product): OptionSelections {
   const first = product.variants[0];
   const selections: OptionSelections = {};
   first?.selectedOptions.forEach((opt) => {
+    selections[opt.name] = opt.value;
+  });
+  return selections;
+}
+
+/**
+ * The selection matching the variant with this numeric id (see
+ * ?variant= links in lib/feeds/product-feed.ts), or the default selection
+ * when there's no id, or no variant has it — e.g. a stale link.
+ */
+export function selectionsForVariantId(
+  product: Product,
+  variantId: string | undefined
+): OptionSelections {
+  const variant = variantId ? product.variants.find((v) => numericId(v.id) === variantId) : undefined;
+  if (!variant) return defaultSelections(product);
+  const selections: OptionSelections = {};
+  variant.selectedOptions.forEach((opt) => {
     selections[opt.name] = opt.value;
   });
   return selections;

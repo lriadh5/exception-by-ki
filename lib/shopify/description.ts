@@ -1,4 +1,5 @@
 import sanitizeHtml from "sanitize-html";
+import type { Product } from "./types";
 
 /**
  * Parses a Shopify product's descriptionHtml (see docs/catalog-standard.md
@@ -42,7 +43,13 @@ function sanitize(html: string): string {
 }
 
 function plainText(html: string): string {
-  return sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
+  // sanitize-html drops a stripped <br> with no replacement, which glues
+  // the text before it to the text after (e.g. a bolded inline heading
+  // like "<strong>What it is</strong><br>A decorative..." becomes
+  // "What it isA decorative..."). Turn it into a space first so stripping
+  // the rest of the tags can't run two blocks of text together.
+  const withBreaksAsSpaces = html.replace(/<br\s*\/?>/gi, " ");
+  return sanitizeHtml(withBreaksAsSpaces, { allowedTags: [], allowedAttributes: {} })
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -115,10 +122,58 @@ export function parseProductDescription(rawHtml: string): ParsedDescription {
 
     if (isTbd(text)) continue; // nothing real in this section — drop it entirely
 
-    sections.push({ heading: section.heading, html: cleanedBlocks.join("") });
+    // A space between sibling block tags is visually insignificant once
+    // rendered (browsers already put <p>/<ul>/<li> on their own line) —
+    // but it matters for plainTextDescription() below, which strips tags
+    // and would otherwise run one block straight into the next.
+    sections.push({ heading: section.heading, html: cleanedBlocks.join(" ") });
   }
 
-  const introHtml = introBlocks.map(cleanBlock).filter(Boolean).join("");
+  const introHtml = introBlocks.map(cleanBlock).filter(Boolean).join(" ");
 
   return { introHtml, sections, dimensions };
+}
+
+/** Undoes the entity re-escaping plainText() leaves behind (see below) — decodes exactly once so a caller's own HTML/XML escaping doesn't double it up. */
+function decodeResidualEntities(text: string): string {
+  return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+
+/**
+ * Flattens the already-TBD-cleaned intro/sections/dimensions (see
+ * parseProductDescription above) into one plain-text string — for
+ * contexts that need a single description string instead of rendered
+ * HTML: product feeds, JSON-LD, and a page's <meta description> fallback
+ * (see lib/feeds/product-feed.ts, lib/seo/schema.ts,
+ * app/products/[handle]/page.tsx). Unlike Shopify's own flattened
+ * `description` field, headings and blocks are never run into the next
+ * word, and "TBD" never appears, since this is built from the same
+ * structured fields the product page renders.
+ *
+ * plainText() intentionally leaves &, <, > HTML-escaped in its output
+ * (its other callers render that output as real HTML), so this decodes
+ * them back to real characters — callers here apply their own escaping
+ * (XML, JSON, ...) and would otherwise double-escape.
+ *
+ * Returns "" when the product has no real intro/section/dimension text
+ * at all — callers decide their own further fallback (seoDescription,
+ * title, ...).
+ */
+export function structuredDescription(
+  product: Pick<Product, "descriptionIntroHtml" | "descriptionSections" | "dimensions">
+): string {
+  const parts = [
+    plainText(product.descriptionIntroHtml),
+    ...product.descriptionSections.map((section) => {
+      const body = plainText(section.html);
+      return body ? `${section.heading}. ${body}` : "";
+    }),
+    product.dimensions ? `Dimensions: ${product.dimensions}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return decodeResidualEntities(parts);
 }

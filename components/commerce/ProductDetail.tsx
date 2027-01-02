@@ -14,8 +14,19 @@ import { defaultSelections, findVariantByOptions, type OptionSelections } from "
  * to a variant's own photo — e.g. clicking "Burgundy" shows the Burgundy
  * cape — at the same time the add-to-cart form updates price/stock.
  */
-export function ProductDetail({ product, guides }: { product: Product; guides: ContentRecord[] }) {
-  const [selections, setSelections] = useState<OptionSelections>(() => defaultSelections(product));
+export function ProductDetail({
+  product,
+  guides,
+  initialSelections,
+}: {
+  product: Product;
+  guides: ContentRecord[];
+  /** Pass to open the page on a specific variant (e.g. a ?variant= link) instead of the default one. */
+  initialSelections?: OptionSelections;
+}) {
+  const [selections, setSelections] = useState<OptionSelections>(
+    () => initialSelections ?? defaultSelections(product)
+  );
 
   const variant = useMemo(() => findVariantByOptions(product, selections), [product, selections]);
   const defaultPrice = product.variants[0].price;

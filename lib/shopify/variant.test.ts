@@ -4,8 +4,10 @@ import {
   defaultSelections,
   findVariantByOptions,
   isOptionValueAvailable,
+  selectionsForVariantId,
 } from "./variant";
 import { getProductByHandle } from "./mock-data";
+import { numericId } from "./gid";
 import type { Product } from "./types";
 
 // Hand-Hammered Silver Casserole has two option dimensions (Size x Finish)
@@ -48,6 +50,26 @@ describe("isOptionValueAvailable", () => {
     expect(
       isOptionValueAvailable(casserole, "Finish", "Brushed Nickel", { Size: "10 Quart", Finish: "Polished Silver" })
     ).toBe(false);
+  });
+});
+
+describe("selectionsForVariantId", () => {
+  it("selects the variant matching the given numeric id", () => {
+    const brushedNickel10Qt = casserole.variants.find(
+      (v) => v.id === "gid://mock/Variant/1-10qt-brushed"
+    )!;
+    expect(selectionsForVariantId(casserole, numericId(brushedNickel10Qt.id))).toEqual({
+      Size: "10 Quart",
+      Finish: "Brushed Nickel",
+    });
+  });
+
+  it("falls back to the default selection when the id doesn't match any variant", () => {
+    expect(selectionsForVariantId(casserole, "does-not-exist")).toEqual(defaultSelections(casserole));
+  });
+
+  it("falls back to the default selection when no id is given", () => {
+    expect(selectionsForVariantId(casserole, undefined)).toEqual(defaultSelections(casserole));
   });
 });
 

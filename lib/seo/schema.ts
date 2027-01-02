@@ -2,6 +2,8 @@ import { SITE_URL } from "@/lib/env";
 import type { Collection, Product } from "@/lib/shopify/types";
 import type { ReviewSummary } from "@/lib/reviews/types";
 import type { ContentRecord } from "@/lib/content/types";
+import { isOnSale, salePrice } from "@/lib/commerce/sale";
+import { structuredDescription } from "@/lib/shopify/description";
 
 const BRAND_NAME = "Awla Home Decor";
 const LEGAL_NAME = "Northgate Trading LLC";
@@ -52,7 +54,8 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 export function productSchema(product: Product, reviewSummary?: ReviewSummary) {
-  const prices = product.variants.map((v) => v.price.amount);
+  const onSale = isOnSale(product);
+  const prices = product.variants.map((v) => (onSale ? salePrice(v.price).amount : v.price.amount));
   const inStock = product.variants.some((v) => v.available && v.quantityAvailable > 0);
   const currency = product.variants[0]?.price.currencyCode ?? "USD";
 
@@ -60,7 +63,7 @@ export function productSchema(product: Product, reviewSummary?: ReviewSummary) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: product.seoDescription || product.description,
+    description: product.seoDescription || structuredDescription(product),
     url: `${SITE_URL}/products/${product.handle}`,
     brand: { "@type": "Brand", name: BRAND_NAME },
     ...(product.category ? { category: product.category } : {}),
