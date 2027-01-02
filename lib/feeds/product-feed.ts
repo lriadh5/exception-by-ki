@@ -1,6 +1,7 @@
 import type { Product, ProductVariant } from "@/lib/shopify/types";
 import { isOnSale, salePrice } from "@/lib/commerce/sale";
 import { numericId } from "@/lib/shopify/gid";
+import { structuredDescription } from "@/lib/shopify/description";
 import { SITE_URL } from "@/lib/env";
 
 const BRAND_NAME = "Awla Home Decor";
@@ -32,6 +33,24 @@ function formatPrice(amount: number, currencyCode: string): string {
   return `${amount.toFixed(2)} ${currencyCode}`;
 }
 
+function hasTbd(text: string): boolean {
+  return /\bTBD\b/i.test(text);
+}
+
+/**
+ * Shopify's own `product.description` is flattened with no spacing
+ * between blocks/headings and can still hold a raw "TBD" (see
+ * lib/shopify/description.ts) — feed items use the same clean text the
+ * product page renders instead, falling back to seoDescription then the
+ * title rather than ever shipping an empty or "TBD" description.
+ */
+function feedDescription(product: Product): string {
+  const structured = structuredDescription(product);
+  if (structured) return structured;
+  if (product.seoDescription && !hasTbd(product.seoDescription)) return product.seoDescription;
+  return product.title;
+}
+
 function variantOptionValue(variant: ProductVariant, optionName: string): string | undefined {
   return variant.selectedOptions.find((opt) => opt.name.toLowerCase() === optionName.toLowerCase())
     ?.value;
@@ -52,6 +71,7 @@ export function buildProductFeedItems(products: Product[]): ProductFeedItem[] {
   for (const product of products) {
     const hasMultipleVariants = product.variants.length > 1;
     const onSale = isOnSale(product);
+    const description = feedDescription(product);
     const productImages = product.images
       .map((image) => image.url)
       .filter((url): url is string => Boolean(url));
@@ -70,7 +90,7 @@ export function buildProductFeedItems(products: Product[]): ProductFeedItem[] {
         id: numericId(variant.id),
         itemGroupId: hasMultipleVariants ? numericId(product.id) : undefined,
         title: hasMultipleVariants ? `${product.title} — ${variant.title}` : product.title,
-        description: product.description,
+        description,
         link: productLink(product, variant, hasMultipleVariants),
         imageLink,
         additionalImageLinks,

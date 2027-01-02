@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildProductFeedItems, renderProductFeedXml } from "./product-feed";
+import { parseProductDescription } from "@/lib/shopify/description";
 import type { Product } from "@/lib/shopify/types";
 
 const GRADIENT = { from: "#fff", to: "#fff" };
@@ -171,6 +172,68 @@ describe("buildProductFeedItems", () => {
     const [item] = buildProductFeedItems([manyImages]);
     expect(item.additionalImageLinks).toHaveLength(10);
     expect(item.additionalImageLinks).not.toContain(item.imageLink);
+  });
+});
+
+describe("buildProductFeedItems — descriptions", () => {
+  // Builds a fixture the way lib/shopify/map.ts does for real Shopify data:
+  // descriptionIntroHtml/descriptionSections/dimensions come from parsing
+  // raw HTML, not typed by hand. `description` is deliberately set to a
+  // run-together, TBD-laden string — simulating Shopify's own flattened
+  // field — so a test failure here would mean the feed fell back to it.
+  function productWithDescription(rawHtml: string, overrides: Partial<Product> = {}): Product {
+    const parsed = parseProductDescription(rawHtml);
+    return {
+      ...singleVariant,
+      description: "MaterialsTBD",
+      descriptionIntroHtml: parsed.introHtml,
+      descriptionSections: parsed.sections,
+      dimensions: parsed.dimensions,
+      ...overrides,
+    };
+  }
+
+  it("never includes TBD when a section is entirely TBD", () => {
+    const product = productWithDescription(
+      "<p>A set of two trays.</p><h3>Materials</h3><p>TBD</p><h3>Care</h3><p>Wipe clean.</p>"
+    );
+    const [item] = buildProductFeedItems([product]);
+    expect(item.description).not.toMatch(/\bTBD\b/i);
+    expect(item.description).toBe("A set of two trays. Care. Wipe clean.");
+  });
+
+  it("never includes TBD when a '(... TBD)' aside is present", () => {
+    const product = productWithDescription(
+      "<h3>Materials</h3><p>Stainless steel tiers and base; gold-tone blossom stem (plating type TBD).</p>"
+    );
+    const [item] = buildProductFeedItems([product]);
+    expect(item.description).not.toMatch(/\bTBD\b/i);
+  });
+
+  it("never runs a heading into the next word", () => {
+    const product = productWithDescription(
+      "<h3>What it is</h3><p>A versatile serving piece ideal for everyday meals.</p>"
+    );
+    const [item] = buildProductFeedItems([product]);
+    expect(item.description).toContain("What it is. A versatile");
+    expect(item.description).not.toMatch(/[a-z](?=[A-Z])/);
+  });
+
+  it("falls back to seoDescription, then the title — never an empty or TBD description — without touching id/price/link/image/stock", () => {
+    const allTbd = productWithDescription("<h3>Materials</h3><p>TBD</p>", { seoDescription: undefined });
+    const [noFallbackItem] = buildProductFeedItems([allTbd]);
+    expect(noFallbackItem.description).toBe(allTbd.title);
+    expect(noFallbackItem.id).toBe("1001");
+    expect(noFallbackItem.price).toBe("28.00 USD");
+    expect(noFallbackItem.link).toMatch(/\/products\/olive-wood-honey-pot$/);
+    expect(noFallbackItem.imageLink).toBe("https://cdn.shopify.com/honey-pot-1.jpg");
+    expect(noFallbackItem.availability).toBe("in_stock");
+
+    const withSeo = productWithDescription("<h3>Materials</h3><p>TBD</p>", {
+      seoDescription: "A hand-carved honey pot, 4 inches tall.",
+    });
+    const [seoItem] = buildProductFeedItems([withSeo]);
+    expect(seoItem.description).toBe("A hand-carved honey pot, 4 inches tall.");
   });
 });
 

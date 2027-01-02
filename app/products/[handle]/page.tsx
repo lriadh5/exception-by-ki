@@ -12,6 +12,7 @@ import { ReviewsSection } from "@/components/commerce/ReviewsSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, productSchema } from "@/lib/seo/schema";
 import { getReviews, getSummary } from "@/lib/reviews/client";
+import { structuredDescription } from "@/lib/shopify/description";
 
 export async function generateStaticParams() {
   const products = await listAllProducts();
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const { handle } = await params;
   const product = await getProduct(handle);
   if (!product) return {};
-  const description = product.seoDescription || product.description;
+  const description = product.seoDescription || structuredDescription(product);
   return {
     title: product.title,
     description,
